@@ -16,7 +16,7 @@
 .go-amt { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .go-of { font-size: var(--t-s); font-weight: 400; letter-spacing: 0; color: var(--muted); white-space: nowrap; }
 .go-meter { height: 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--glass-edge); overflow: hidden; }
-.go-meter > span { display: block; height: 100%; border-radius: 999px; background: var(--ledger); box-shadow: 0 0 12px var(--ledger); }
+.go-meter > span { display: block; height: 100%; border-radius: 999px; background: var(--ledger); }
 .go-line { font-size: 16px; line-height: 1.6; }
 .go-cover { font-weight: 600; }
 .go-illus { display: grid; gap: 6px; }

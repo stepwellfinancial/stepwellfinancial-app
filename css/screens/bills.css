@@ -22,7 +22,8 @@
 .bi-today-l { font-weight: 400; color: var(--muted); }
 .bi-day { display: block; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .bi-has .bi-day { color: var(--ink); }
-.bi-names { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 3px; color: var(--ink); overflow-wrap: break-word; }
+.bi-names { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; color: var(--ink); font-size: 12px; line-height: 1.25; overflow-wrap: break-word; }
+.bi-names li { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .bi-dow-s, .bi-marks, .bi-cal-key { display: none; }
 .bi-mark { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 

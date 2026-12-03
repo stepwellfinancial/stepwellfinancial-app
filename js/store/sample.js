@@ -101,10 +101,13 @@
     data.transactions.forEach(function (t) { if (t.cat === 'income' && t.date.slice(0, 7) === month) income += cents(t.amount); });
     out.budgets.push(rec({ month: month, plannedIncomeCents: income, lines: lines }));
 
-    // Bills: each falls due next after the sample's "today".
+    // Bills: each falls due next after today (the device date when the sample is loaded, from nowIso), so no sample bill reads as passed.
+    // A bill whose day has already gone by this month falls in the next month; a bill due today stays today. Every sample day is the 1st to the 28th, so only on the 29th to the 31st do all of them fall in the next month.
+    // Only the dates move; every amount and every other sample figure stays as it is. If nowIso cannot be read, the sample's own date is used.
+    var nowD = new Date(at), todayIso = isNaN(nowD.getTime()) ? data.asOf : nowD.getFullYear() + '-' + pad2(nowD.getMonth() + 1) + '-' + pad2(nowD.getDate());
     data.bills.forEach(function (b) {
-      var y = +data.asOf.slice(0, 4), mo = +data.asOf.slice(5, 7), d = +data.asOf.slice(8, 10);
-      if (b.day <= d) { mo += 1; if (mo > 12) { mo = 1; y += 1; } }
+      var y = +todayIso.slice(0, 4), mo = +todayIso.slice(5, 7), d = +todayIso.slice(8, 10);
+      if (b.day < d) { mo += 1; if (mo > 12) { mo = 1; y += 1; } }
       out.bills.push(rec({ name: b.name, cents: cents(b.amount), frequency: 'monthly', nextDue: y + '-' + pad2(mo) + '-' + pad2(b.day),
         accountId: null, categoryId: cat(b.inBudget || 'bills'), endsOn: null }));
     });

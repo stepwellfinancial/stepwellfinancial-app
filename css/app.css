@@ -1,9 +1,11 @@
 /* Stepwell Financial prototype: app shell and shared components.
-   Built on tokens.css. Text sits only on panel, glass (80%+), panel-2 or
-   ledger-tint, never on the bare canvas. Glow only on chart lines, the primary
-   button, the selected nav item, focus, progress bars and data-chip dots. */
+   Built on tokens.css (charcoal theme, the app token map). Text colours pass 4.5:1 on
+   the canvas, panel, panel-2 and ledger-tint. Panels are flat: a solid fill and a 1px
+   edge. No glow on panels, buttons, focus, chips or chart lines; the money-flow graphic keeps its own blue line. The one shadow is the pop shadow on
+   the drawer, menus and sheets. Screen h1 and the section h2 use the system serif
+   stack in italic (no font file, no download); card titles, labels and numbers stay sans. */
 
-body { background-color: var(--void); background-image: var(--aurora); background-attachment: fixed; min-height: 100vh; }
+body { background-color: var(--void); min-height: 100vh; }
 .icon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--panel); color: var(--ink); padding: 10px 14px; border-radius: var(--r-s); border: 1px solid var(--glass-edge); }
@@ -31,7 +33,8 @@ p { margin: 0; }
 /* ---------- Shell ---------- */
 .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1520px; margin: 0 auto; }
 .rail { align-self: stretch; padding: 16px 12px 20px; background: var(--panel); border-right: 1px solid var(--glass-edge); }
-.rail > .nav { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding-left: 12px; margin-left: -12px; }
+.rail > .nav { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto;
+  padding: 4px 6px 4px 12px; margin: -4px -6px -4px -12px; } /* overflow-y:auto also clips x: room on every side so the 2px ring and its 2px offset show whole */
 .main { padding: 20px 24px 28px; min-width: 0; display: grid; gap: 16px; align-content: start; }
 .main:focus { outline: none; }
 .view { min-width: 0; }
@@ -43,14 +46,14 @@ p { margin: 0; }
 .nav a:hover { color: var(--ink); background: var(--panel-2); }
 .nav a[aria-current="page"] { color: var(--ink); background: var(--ledger-tint); }
 .nav a[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
-  background: var(--ledger); box-shadow: 0 0 12px var(--ledger); }
+  background: var(--ledger); }
 .nav a[aria-current="page"] .ico-svg { stroke: var(--ledger); }
 .nav .grp { font-size: 11px; line-height: 1.2; color: var(--muted); margin: 14px 10px 4px; letter-spacing: .04em; }
 .nav .tag { margin-left: auto; font-size: var(--t-xs); line-height: 1.2; color: var(--ink); border: 1px dashed var(--muted); border-radius: 999px; padding: 2px 7px; white-space: nowrap; }
 
 /* Bottom tabs, phones and tablets */
 .tabbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--glass-strong);
-  border-top: 1px solid var(--glass-edge); backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur));
+  border-top: 1px solid var(--glass-edge);
   padding-bottom: env(safe-area-inset-bottom); }
 .tabbar ul { list-style: none; margin: 0 auto; padding: 4px 4px 6px; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 640px; }
 .tabbar a, .tabbar button { display: grid; justify-items: center; gap: 3px; width: 100%; min-height: 52px; padding: 7px 2px 4px;
@@ -60,7 +63,7 @@ p { margin: 0; }
 
 /* Drawer: every screen, on phones and tablets */
 .drawer { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .55); display: flex; justify-content: flex-end; }
-.drawer-panel { width: min(340px, 88vw); height: 100%; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--glass-edge);
+.drawer-panel { width: min(340px, 88vw); height: 100%; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--glass-edge); box-shadow: var(--pop);
   padding: 14px 14px 32px; }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
 .drawer-head h2 { font-size: var(--t-m); margin: 0; }
@@ -85,11 +88,12 @@ p { margin: 0; }
   .main { padding-left: 10px; padding-right: 10px; gap: 12px; }
 }
 
-/* ---------- Screen header and footer (on glass, never on the canvas) ---------- */
+/* ---------- Screen header and footer (on a solid panel, never on the canvas) ---------- */
 .screen-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
   background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--r-m); padding: 12px 18px;
-  backdrop-filter: blur(var(--blur)); -webkit-backdrop-filter: blur(var(--blur)); margin-bottom: 16px; }
-.screen-head h1 { font-size: 24px; margin: 0; letter-spacing: -.01em; }
+  margin-bottom: 16px; }
+.screen-head > div { min-width: 0; max-width: 100%; }
+.screen-head h1 { font: italic 500 24px/1.25 "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 0; overflow-wrap: anywhere; }
 .screen-head h1:focus { outline: none; }
 .screen-head h1:focus-visible { outline: 2px solid var(--focus); }
 .eyebrow { font-size: var(--t-xs); line-height: 1.3; color: var(--muted); margin: 0 0 2px; }
@@ -187,6 +191,9 @@ svg text { font-family: var(--font); }
 .s-other { stroke: var(--cat-other); } .s-card { stroke: var(--debt-card); } .s-loan { stroke: var(--debt-loan); }
 .s-muted { stroke: var(--muted); } .s-ink { stroke: var(--ink); } .s-ledger { stroke: var(--ledger); }
 .s-net { fill: none; stroke: var(--ledger); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+/* js/charts.js puts an SVG blur filter (id ending -glow) on the net worth line and on any series that asks for a glow. A CSS filter beats the
+   presentation attribute, so the lines stay flat; the end dot and its halo ring are plain shapes and keep reading. */
+svg [filter*="-glow"] { filter: none; }
 .s-illus { fill: none; stroke: var(--ledger); stroke-width: 2; stroke-dasharray: 4 6; opacity: .9; }
 .f-net { fill: var(--ledger); } .f-net-halo { fill: var(--ledger); opacity: .2; }
 .f-net-dot { fill: var(--panel); stroke: var(--ledger); stroke-width: 1.5; }
@@ -211,7 +218,7 @@ svg text { font-family: var(--font); }
 .fk-err, .fk-formerr { font-size: var(--t-xs); line-height: 1.4; color: var(--ink); font-weight: 600; }
 .fk-formerr { padding: 8px 10px; border: 2px solid var(--ink); border-radius: var(--r-s); background: var(--panel-2); }
 .fk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 4px; }
-.fk-danger { background: transparent; color: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
+.fk-danger { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 .fk-confirm { margin: 8px 0; padding: 14px; border: 2px solid var(--ink); border-radius: var(--r-s); background: var(--panel-2); display: grid; gap: 8px; }
 .fk-confirm h3 { font-size: var(--t-m); margin: 0; }
 .fk-confirm p { font-size: 16px; line-height: 1.6; }
@@ -245,8 +252,8 @@ svg text { font-family: var(--font); }
 .foot-links a[aria-current="page"] { text-decoration-style: dotted; }
 .legal-main { max-width: 860px; margin: 0 auto; padding-bottom: 28px; }
 .legal { padding: 24px 28px; font-size: var(--t-m); line-height: 1.6; overflow-wrap: anywhere; }
-.legal h1 { font-size: var(--t-xl); line-height: 1.2; margin: 0 0 16px; letter-spacing: -.01em; }
-.legal h2 { font-size: var(--t-l); line-height: 1.3; margin: 28px 0 8px; }
+.legal h1 { font: italic 500 var(--t-xl)/1.2 "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 0 0 16px; }
+.legal h2 { font: italic 500 var(--t-l)/1.3 "Iowan Old Style", "Palatino Linotype", Georgia, serif; margin: 28px 0 8px; }
 .legal h3 { font-size: var(--t-m); line-height: 1.4; margin: 20px 0 6px; }
 .legal p, .legal ul { margin: 0 0 12px; }
 .legal ul { padding-left: 22px; }
@@ -254,3 +261,21 @@ svg text { font-family: var(--font); }
 .legal a, .static-page a:not(.btn) { color: var(--ledger); text-decoration: underline; text-underline-offset: 3px; }
 .legal code { font-family: ui-monospace, Menlo, Consolas, monospace; background: var(--panel-2); border-radius: 4px; padding: 1px 5px; }
 @media (max-width: 639px) { .legal { padding: 16px 14px; } .legal h1 { font-size: var(--t-xl); } }
+
+/* ---------- Charcoal overrides for the shared money-flow graphic ----------
+   css/money-flow.css ships byte for byte on the website and in the app, so it is not
+   edited. These rules load before it and win by selector weight (main .mf, 0,1,1).
+   Values follow the app token map. */
+main .mf { --mf-void: #262625; --mf-paper: #262625; --mf-panel: #333231; --mf-panel2: #3d3c3a; --mf-line: #444341; --mf-line-hi: #3d3c3a;
+  --mf-ink: #f5f1ea; --mf-muted: #b8b4ab; --mf-tint: #2f4a3c; --mf-contrib: #b8b4ab; }
+/* --mf-line-hi also paints the bar tracks, so the pill buttons get their own edge: muted, 6.19:1 on the panel. */
+main .mf-ctl button, main .mf-hz button { border-color: var(--mf-muted); }
+main .mf-stage { background: var(--mf-panel); }
+main .mf-fallback, main .mf-fallback p { color: #b8b4ab; }
+main .mf-fallback ul { color: #f5f1ea; }
+/* js/money-flow.js (also shared byte for byte) writes two old-palette colours as SVG attributes:
+   the hub circle fill #0f1412 and the chart gridline #2a3631. A CSS rule beats a presentation
+   attribute, so these two selectors repaint them with the charcoal tokens. They match the exact
+   attribute values, so they stop matching, harmlessly, if the script ever changes them. */
+main .mf circle[fill="#0f1412"] { fill: var(--mf-paper); }
+main .mf line[stroke="#2a3631"] { stroke: var(--mf-line); }

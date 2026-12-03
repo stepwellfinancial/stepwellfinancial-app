@@ -593,7 +593,7 @@
           h('div', { class: 'st-row' }, [h('span', { class: 'st-row-t', text: 'Theme' }), theme]),
           h('ul', { class: 'st-list', role: 'list' }, [
             toggle('Less motion', mq('(prefers-reduced-motion: reduce)') ? 'Your device asks for less motion too, so animation stays off.' : 'Stops animation in the app.', !!s.lessMotion, function (v) { set({ lessMotion: v }, 'sw-lessMotion'); }, 'lessMotion'),
-            toggle('More contrast', 'Turns off the glass panels and draws stronger lines.', !!s.moreContrast, function (v) { set({ moreContrast: v }, 'sw-moreContrast'); }, 'moreContrast'),
+            toggle('More contrast', 'Draws stronger lines and borders.', !!s.moreContrast, function (v) { set({ moreContrast: v }, 'sw-moreContrast'); }, 'moreContrast'),
             toggle('Hide amounts', 'Shows dots in place of every amount, like the button at the top, until you turn it off.', !!s.hideAmounts, function (v) { set({ hideAmounts: v }, 'sw-hideAmounts'); }, 'hideAmounts')
           ]),
           pay.el
