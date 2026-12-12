@@ -278,7 +278,7 @@
           card.appendChild(h('p', { class: 'bi-split body-note' }, [plural(B.overdue.length, 'bill is', 'bills are') + ' not on the calendar, because the next due date you entered has passed: ' +
             B.overdue.map(function (b) { return b.name + ' (' + C.dayLong(b.nextDue) + ')'; }).join(', ') + '. Change the date under Your bills to put ' + (B.overdue.length === 1 ? 'it' : 'them') + ' back.']));
         }
-        card.appendChild(h('p', { class: 'note', text: 'Amounts and dates you entered for each bill. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Amounts and dates you entered for each bill.' }));
         return card;
       }
 
@@ -390,7 +390,7 @@
         dom.disclosure(btn, panel);
         card.appendChild(h('div', { class: 'bi-foot' }, btn));
         card.appendChild(panel);
-        card.appendChild(h('p', { class: 'note', text: 'Sums of the bills you entered. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Sums of the bills you entered.' }));
         return card;
       }
 
@@ -432,7 +432,7 @@
         });
         card.appendChild(ul);
         card.appendChild(h('p', { class: 'bi-total' }, [h('span', { text: 'Total' }), M(B.feesCents)]));
-        card.appendChild(h('p', { class: 'note', text: 'Lines you entered or imported in a fee category. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Lines you entered or imported in a fee category.' }));
         return card;
       }
 
@@ -446,7 +446,6 @@
             ' for one year, if the balance of ' + f.account.name + ' stayed the same. That is ', M(f.per1000Cents), ' for every ', M(100000), '.']));
           card.appendChild(h('p', { class: 'fine body-note' }, ['How this works: the balance you entered' + (f.entry ? ' for ' + C.dayLong(f.entry.date) : '') + ', ', M(f.balanceCents), ', × the yearly rate you entered, ' + pct + ', rounded half up to the cent. Funds take this cost out of the fund itself, so it isn’t a line in your transactions and isn’t in the fees total. Not a prediction.']));
         });
-        card.appendChild(h('p', { class: 'note', text: 'For education only, not financial advice.' }));
         return card;
       }
     }

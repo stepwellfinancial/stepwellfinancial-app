@@ -132,7 +132,7 @@
       cbox.appendChild(h('section', { class: 'cs-intro', 'aria-labelledby': 'cs-ci-h' }, [
         h('h2', { id: 'cs-ci-h', class: 'cs-h2' }, [dom.icon('growth', 'cl-ico'), 'Compound interest']),
         h('p', { class: 'cs-lede', text: 'See how money can grow when interest earns interest. Enter a starting amount, a monthly contribution and a rate. Results update as you type.' }),
-        h('p', { class: 'cs-lede', text: 'The calculator explains how each result is worked out, so you can check every figure yourself. Stepwell Financial gives education and tools, not personal advice.' })
+        h('p', { class: 'cs-lede', text: 'The calculator explains how each result is worked out, so you can check every figure yourself.' })
       ]));
 
       var grid = h('div', { class: 'cs-grid' });
@@ -249,7 +249,7 @@
         if (over()) { tiles.classList.add('cs-stack'); if (over()) tiles.classList.add('cs-wrap'); }
       }
       resultCard.appendChild(summary);
-      resultCard.appendChild(h('p', { class: 'note body-note', text: 'For education only, not financial advice. This is an illustration, not a prediction. The 5% starting rate is only an example, so choose your own. Real returns vary and are not guaranteed. Taxes, fees and inflation are not included.' }));
+      resultCard.appendChild(h('p', { class: 'note body-note', text: 'This is an illustration, not a prediction. The 5% starting rate is only an example, so choose your own. Real returns vary and are not guaranteed. Taxes, fees and inflation are not included.' }));
       grid.appendChild(resultCard);
 
       // The year-by-year table: the chart's text version.

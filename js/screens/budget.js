@@ -211,7 +211,7 @@
           if (st.canLoadSample) acts.appendChild(h('button', { type: 'button', class: 'btn small quiet', text: 'Look around with sample data', on: { click: function () { store.loadSample().catch(function (e) { setNote(h('p', { class: 'fk-formerr', text: e.message })); draw(); }); } } }));
           if (acts.childNodes.length) card.appendChild(acts);
           if (B.moneyOutCents) card.appendChild(h('p', { class: 'fine body-note' }, ['Spending in ' + monthName(B.month) + ' so far: ', M(B.moneyOutCents), '. It is listed under Categories.']));
-          card.appendChild(h('p', { class: 'note', text: 'Spending you entered or imported for ' + C.monthLong(B.month) + '. For education only, not financial advice.' }));
+          card.appendChild(h('p', { class: 'note', text: 'Spending you entered or imported for ' + C.monthLong(B.month) + '.' }));
           return card;
         }
         card.appendChild(h('div', { class: 'bu-meter' }, [
@@ -237,7 +237,7 @@
         dom.disclosure(btn, panel);
         card.appendChild(h('div', { class: 'bu-foot' }, btn));
         card.appendChild(panel);
-        card.appendChild(h('p', { class: 'note', text: 'Spending you entered or imported for ' + C.monthLong(B.month) + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Spending you entered or imported for ' + C.monthLong(B.month) + '.' }));
         return card;
       }
 
@@ -269,7 +269,7 @@
         dom.disclosure(btn, panel);
         card.appendChild(h('div', { class: 'bu-foot' }, btn));
         card.appendChild(panel);
-        card.appendChild(h('p', { class: 'note', text: 'Worked out from the income and amounts you entered. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Worked out from the income and amounts you entered.' }));
         return card;
       }
 
@@ -322,7 +322,7 @@
           card.appendChild(h('p', { class: 'bu-total' }, [h('span', { text: 'Total with no amount set' }), h('span', { class: 'amt' }, M(B.unbudgetedCents))]));
         }
         if (B.uncategorised.count) card.appendChild(h('p', { class: 'fine body-note' }, [plural(B.uncategorised.count, 'line has', 'lines have') + ' no category yet (', M(B.uncategorised.cents, { sign: true }), '). Give ' + (B.uncategorised.count === 1 ? 'it' : 'them') + ' one in Transactions.']));
-        card.appendChild(h('p', { class: 'note body-note', text: 'Each total adds up the lines you entered or imported. A bar drawn in ink went over the amount you set. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note body-note', text: 'Each total adds up the lines you entered or imported. A bar drawn in ink went over the amount you set.' }));
         return card;
       }
 
@@ -509,7 +509,7 @@
               M(B.targetsCents), ' × 12 ÷ ' + FREQ_PER_YEAR[freq] + '): the income this budget needs.']));
           card.appendChild(h('p', { class: 'fine body-note', text: 'How often you are paid is set in Settings. Each figure is rounded once, half up to the cent.' }));
         }
-        card.appendChild(h('p', { class: 'note', text: 'Sums of the amounts you typed. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Sums of the amounts you typed.' }));
         return card;
       }
       function planView(p, B) {

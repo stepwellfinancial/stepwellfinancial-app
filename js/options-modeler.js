@@ -290,7 +290,7 @@
     out.costParts = parts; out.costTotal = cost.paid > 0 ? fmtMoney(cost.paid) + ' paid, fees included' : (cost.paid < 0 ? fmtMoney(-cost.paid) + ' received, after fees' : '$0.00, fees included');
     out.legSentences = legTexts;
     out.box = 'In this model: ' + joinAnd(legTexts) + '. ' + netSentence + '. ' + summarySentence(ex, top, beText, example) + ' and leave out fees to close or exercise, taxes, dividends, early exercise, the cash a firm may require, and the value before expiry. ' +
-      'This describes the position as typed. It says nothing about where any price may go, and it is not advice to buy, sell or use any option.';
+      'This describes the position as typed. It says nothing about where any price may go,.';
     // what can go wrong, in the spec's order
     if (ex.maxLoss.unlimited) wrong.push('The loss has no limit: it grows with every dollar the price at expiry ends above ' + fmtMoney(top) + '.');   // T7
     else if (!ex.maxLoss.noLoss) wrong.push('The Maximum loss card shows the most this position can lose at expiry. It happens if the price at expiry is ' + maxLossWhere(ex.maxLoss.where) + '.');   // no loss: not shown
@@ -791,7 +791,7 @@
       for (i2 = 0; i2 < rows.length; i2++) { li = h('tr'); li.appendChild(h('td', '', rows[i2].price)); li.appendChild(h('td', '', rows[i2].total)); tb.appendChild(li); }
       $('om-table-cap').textContent = example ? 'Example numbers behind the graph' : 'Numbers behind the graph, from the numbers typed';
       $('om-box').textContent = ''; clear($('om-box'));
-      $('om-box').appendChild(h('p', '', a.box)); $('om-box').appendChild(h('p', 'om-w1', 'For education only, not financial advice.'));
+      $('om-box').appendChild(h('p', '', a.box));
       ul = $('om-wrong'); clear(ul);
       for (i2 = 0; i2 < a.wrong.length; i2++) ul.appendChild(h('li', '', a.wrong[i2]));
       setResults(true); $('om-boxes').hidden = false; $('om-empty').hidden = true;

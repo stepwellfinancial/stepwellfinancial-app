@@ -98,7 +98,7 @@
           ])
         ])
       ]),
-      h('p', { 'class': 'mf-note', text: 'Every amount and day is an example. Nothing here is linked to a real account. For education only, not financial advice.' })
+      h('p', { 'class': 'mf-note', text: 'Every amount and day is an example. Nothing here is linked to a real account.' })
     ]));
 
     // ---------- The nine rows, in the live graphic's order and groups ----------

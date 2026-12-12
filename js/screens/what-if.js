@@ -199,7 +199,7 @@
       ]));
       chartCard.appendChild(host);
       chartCard.appendChild(legend);
-      chartCard.appendChild(h('p', { class: 'note', text: 'An illustration, not a prediction. For education only, not financial advice.' }));
+      chartCard.appendChild(h('p', { class: 'note', text: 'An illustration, not a prediction.' }));
 
       var resultCard = h('section', { class: 'card wi-result', 'aria-labelledby': 'wi-res-h' });
       var resBody = h('div', { class: 'wi-res-body' });
@@ -209,7 +209,7 @@
       dom.disclosure(howBtn, howPanel);
       var live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
       resultCard.appendChild(h('p', { class: 'eyebrow', id: 'wi-res-h', text: 'Illustration' }));
-      [resBody, h('div', { class: 'wi-foot' }, howBtn), howPanel, tableWrap, h('p', { class: 'note body-note', text: 'This is an illustration, not a prediction. Real rates vary, and money can also fall in value. For education only, not financial advice.' }), live]
+      [resBody, h('div', { class: 'wi-foot' }, howBtn), howPanel, tableWrap, h('p', { class: 'note body-note', text: 'This is an illustration, not a prediction. Real rates vary, and money can also fall in value.' }), live]
         .forEach(function (n) { resultCard.appendChild(n); });
 
       var inputsCard = h('section', { class: 'card wi-inputs', 'aria-labelledby': 'wi-in-h' });

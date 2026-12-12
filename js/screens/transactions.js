@@ -201,7 +201,7 @@
         var list = h('div', { class: 'trx-days' });
         card.appendChild(result);
         card.appendChild(list);
-        card.appendChild(h('p', { class: 'note body-note', text: 'Lines you entered or imported. Money in has a plus sign, money out a minus sign. Day totals and the totals above add up the lines shown. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note body-note', text: 'Lines you entered or imported. Money in has a plus sign, money out a minus sign. Day totals and the totals above add up the lines shown.' }));
 
         function fill() {
           var shown = A.filterStoreLines(lines, { query: keep.query, month: keep.month, categoryId: keep.categoryId, accountId: keep.accountId, importId: keep.importId }, look);
@@ -429,7 +429,7 @@
         var morePart = h('button', { type: 'button', class: 'linkbtn', text: 'Add a part' });
         morePart.addEventListener('click', function () { addPart(); parts[parts.length - 1].cat.focus(); update(); });
         var splitWrap = h('div', { class: 'well trx-splits' }, [rows, morePart, status,
-          h('p', { class: 'note', text: 'The gap is the amount minus the parts you typed. For education only, not financial advice.' })]);
+          h('p', { class: 'note', text: 'The gap is the amount minus the parts you typed.' })]);
         splitBox.addEventListener('change', function () { update(); });
         f.categoryId.input.addEventListener('change', function () { f.newName.el.hidden = f.categoryId.input.value !== '__new'; update(); });
         f.cents.input.addEventListener('input', update);
@@ -556,7 +556,7 @@
           ]));
         });
         card.appendChild(ul);
-        card.appendChild(h('p', { class: 'note', text: 'A rule’s preview adds up the lines its text matches in the month shown. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'A rule’s preview adds up the lines its text matches in the month shown.' }));
         return card;
       }
 
@@ -583,7 +583,7 @@
         var form = { fields: f, top: top };
         var btns = saveCancel(rule ? 'Save rule' : 'Save rule', back, submit);
         form.el = sheet(rule ? 'Edit a rule' : 'New rule', [top, f.text.el, f.categoryId.el, preview,
-          h('p', { class: 'note', text: 'The total adds up the lines shown. For education only, not financial advice.' }),
+          h('p', { class: 'note', text: 'The total adds up the lines shown.' }),
           h('p', { class: 'fine', text: 'If two rules match a payee, the one listed first wins.' }), btns.row], function () { closeForm(back); });
         form.el.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); submit(); } });
         update();
@@ -641,7 +641,7 @@
         card.appendChild(ul);
         var tot = A.lineTotals(keep.month ? lines.filter(function (t) { return t.date.slice(0, 7) === keep.month; }) : lines);
         card.appendChild(h('p', { class: 'fine trx-catsum' }, ['Every line in ' + monthText(keep.month) + ': money in ', m(tot.inCents, { sign: true }), ', money out ', m(tot.outCents), '.']));
-        card.appendChild(h('p', { class: 'note', text: 'Each total adds up its lines and split parts; select one to see them. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Each total adds up its lines and split parts; select one to see them.' }));
         return card;
       }
 

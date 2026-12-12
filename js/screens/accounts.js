@@ -174,7 +174,7 @@
         }
         card.appendChild(btns);
         panels.forEach(function (p) { card.appendChild(p); });
-        card.appendChild(h('p', { class: 'note', text: 'Sums of the balances you entered, on ' + C.dayLong(today) + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Sums of the balances you entered, on ' + C.dayLong(today) + '.' }));
         return card;
       }
 
@@ -224,7 +224,7 @@
           card.appendChild(sec);
           sections.push({ el: sec, kind: g.kind });
         });
-        card.appendChild(h('p', { class: 'note body-note', text: 'Each type’s total adds up the balances listed under it, on ' + C.dayLong(today) + '. Changes compare each balance with ' + C.dayShort(prev) + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note body-note', text: 'Each type’s total adds up the balances listed under it, on ' + C.dayLong(today) + '. Changes compare each balance with ' + C.dayShort(prev) + '.' }));
         return card;
       }
 

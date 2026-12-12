@@ -160,7 +160,6 @@
     body.appendChild(text);
     body.appendChild(h('p', { class: 'note body-note', text: 'This is an illustration, not a quote. A lender\'s own figures can differ, for example because of fees, how it counts days or how it rounds. Not a prediction.' }));
     body.appendChild(h('div', { class: 'cl-foot' }, howLink()));
-    body.appendChild(h('p', { class: 'note body-note cl-disclaimer', text: 'For education only, not financial advice.' }));
 
     // ---------- Inputs card ----------
     var inputsCard = h('section', { class: 'card cl-inputs', 'aria-labelledby': 'cl-in-h' });
@@ -239,7 +238,6 @@
     wiCard.appendChild(wiOut);
     wiCard.appendChild(h('p', { class: 'note body-note', text: STRINGS.whatIfAssume }));
     wiCard.appendChild(h('p', { class: 'note body-note', text: STRINGS.whatIfNote }));
-    wiCard.appendChild(h('p', { class: 'note body-note cl-disclaimer', text: 'For education only, not financial advice.' }));
     wiCard.appendChild(wiLive);
 
     // ---------- The table card: large, directly under the results ----------
@@ -272,7 +270,6 @@
     tableCard.appendChild(h('p', { class: 'cl-wi-lead', text: STRINGS.tableLead }));
     tableCard.appendChild(h('div', { class: 'cl-foot' }, [tableBtn, howLink()]));
     tableCard.appendChild(tablePanel);
-    tableCard.appendChild(h('p', { class: 'note body-note cl-disclaimer', text: 'For education only, not financial advice.' }));
 
     // ---------- The explanation: below the table ----------
     // A same-page link: a button that scrolls to the heading and puts focus on it. It never touches

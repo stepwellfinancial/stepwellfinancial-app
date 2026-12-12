@@ -463,7 +463,6 @@
           kids.push(h('p', { class: 'st-score-line', text: P.scoreLine(latest) }));
           if (ch) kids.push(para(ch.text + ', between two entries of the same model and scale.', 'st-score-change'));
           kids.push(para('This is the number you typed in. We have not checked it.', 'body'));
-          kids.push(h('p', { class: 'disclaimer', text: 'For education only, not financial advice.' }));
           var series = P.scoreSeries(list);
           if (series.length >= 2) kids.push(scoreChart(series));
           kids.push(scoreTable(all));

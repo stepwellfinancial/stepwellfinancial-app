@@ -43,7 +43,6 @@
       setReadout(idx.length - 1);
       cleanup.push(function () { chart.destroy(); });
       card.appendChild(h('p', { class: 'fine body-note' }, ['Sample net worth: ', dom.money(C.money(series[last])), ' on ' + C.dayLong(D.asOf) + ', the sum of the sample household’s accounts. The numbers are made up.']));
-      card.appendChild(h('p', { class: 'note', text: 'For education only, not financial advice.' }));
       wrap.appendChild(card);
       }
 

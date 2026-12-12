@@ -220,8 +220,7 @@
             'the goal would reach ', M(g.targetCents), ' on ' + C.dayLong(p.reachDate) + '.']),
           h('p', { class: 'fine body-note' }, ['How this works: (', M(g.targetCents), ' − ', M(g.savedCents), ') ÷ ' + p.months + ' months = ', M(p.perCents),
             even ? '' : ', rounded up to the cent; the last month is what is left',
-            '. Months are counted from next month to the last month-end on or before ' + C.dayLong(g.targetDate) + '. Nothing is added for interest or growth. Not a prediction.']),
-          h('p', { class: 'fine', text: 'For education only, not financial advice.' })
+            '. Months are counted from next month to the last month-end on or before ' + C.dayLong(g.targetDate) + '. Nothing is added for interest or growth. Not a prediction.'])
         ])];
       }
 
@@ -237,7 +236,7 @@
         paceBlock(G).forEach(function (n) { card.appendChild(n); });
         if (g.kind === 'sinking') card.appendChild(h('p', { class: 'fine', text: SINKING }));
         actions(g).forEach(function (n) { if (n) card.appendChild(n); });
-        card.appendChild(h('p', { class: 'note', text: 'Amounts you entered; the amount to go is what you set minus what is put aside. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Amounts you entered; the amount to go is what you set minus what is put aside.' }));
         return card;
       }
 
@@ -270,7 +269,7 @@
           card.appendChild(h('p', { class: 'go-line', text: 'This needs 3 full months of your spending in your transactions, ' + range + '. It shows how many months the amount put aside covers once each of those months has spending lines.' }));        }
         if (g.targetDate) paceBlock(G).forEach(function (n) { card.appendChild(n); });
         actions(g).forEach(function (n) { if (n) card.appendChild(n); });
-        card.appendChild(h('p', { class: 'note', text: 'Months covered describes your own numbers; it is not a target. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Months covered describes your own numbers; it is not a target.' }));
         return card;
       }
 

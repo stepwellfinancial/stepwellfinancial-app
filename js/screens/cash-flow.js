@@ -130,7 +130,7 @@
           h('p', { class: 'cf-body', text: 'Hiding amounts swaps every dollar figure for dots, on every screen. Each flow keeps its share, so the picture still makes sense. The chart names no accounts.' }),
           h('div', { class: 'cf-actions' }, [hide])
         ]));
-        card.appendChild(h('p', { class: 'note', text: 'From the lines you entered or imported, ' + d.period + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'From the lines you entered or imported, ' + d.period + '.' }));
         return card;
       }
 
@@ -154,7 +154,7 @@
         if (d.plan.basis === 'out') card.appendChild(h('p', { class: 'fine' }, ['The flows add up to ', m(d.plan.flowsCents), ' out, more than the ', m(d.cf.inCents), ' that came in, so there is no “Not spent” band.']));
         else card.appendChild(h('p', { class: 'fine body-note cf-total' }, ['All flows: ', m(d.plan.leftCents), ', the same as money in. Shares add up to 100.0%.']));
         if (d.plan.undrawn.length) card.appendChild(h('p', { class: 'fine', text: 'Not drawn: ' + d.plan.undrawn.map(function (c) { return c.name; }).join(', ') + ', where money back is as large as the spending.' }));
-        card.appendChild(h('p', { class: 'note body-note', text: 'Each flow adds up the lines behind it, ' + d.period + '. Shares are of ' + ofWhat + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note body-note', text: 'Each flow adds up the lines behind it, ' + d.period + '. Shares are of ' + ofWhat + '.' }));
         charts.push(flowChart(host, d, rowsById));
         mark(host, rowsById, d);
         return card;

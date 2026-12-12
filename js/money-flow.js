@@ -93,7 +93,7 @@
         ]),
         svg,
         capEl,
-        h('p', { 'class': 'mf-note mf-note-a', text: 'The nine pieces add up to $4,000, an example. The lines and balls only illustrate the example: no money moves here, and nothing here is linked to a real account. For education only, not financial advice.' })
+        h('p', { 'class': 'mf-note mf-note-a', text: 'The nine pieces add up to $4,000, an example. The lines and balls only illustrate the example: no money moves here, and nothing here is linked to a real account.' })
       ]),
       h('section', { 'class': 'mf-stage mf-grow', 'aria-label': 'Example savings growth' }, [
         h('div', {}, [
@@ -101,12 +101,11 @@
           h('p', { 'class': 'mf-note', text: 'Illustration: $1,150 a month into the four saving circles, at an example 5% a year, compounded monthly, deposits at the end of each month. Each month the balance earns one twelfth of the yearly rate, then the deposit is added.' }),
           hz,
           balLive,
-          putEl,
-          h('p', { 'class': 'mf-note mf-note-b', text: 'For education only, not financial advice.' })
+          putEl
         ]),
         chartEl
       ]),
-      h('p', { 'class': 'mf-note', text: 'For education only, not financial advice. Every amount, rate and account here is an example, not a forecast. It leaves out taxes, fees and inflation. Account rules and limits differ and change.' })
+      h('p', { 'class': 'mf-note', text: 'Every amount, rate and account here is an example, not a forecast. It leaves out taxes, fees and inflation. Account rules and limits differ and change.' })
     ]));
 
     // ---------- State shared by both layouts ----------

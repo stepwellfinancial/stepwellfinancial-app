@@ -86,7 +86,7 @@
             h('p', { 'class': 'sf-line', text: 'Spending stays at the example ' + money(S.SPENDING) + '. Checking is what is left.' }),
             balLive,
             subEl,
-            h('p', { 'class': 'sf-line sf-foot', text: 'For education only, not financial advice. Every amount is an example. Nothing here is linked to a real account.' }),
+            h('p', { 'class': 'sf-line sf-foot', text: 'Every amount is an example. Nothing here is linked to a real account.' }),
             h('p', { 'class': 'sf-line', text: 'Each month the balance earns one twelfth of the yearly rate, then the deposit is added.' })
           ]),
           h('figure', { 'class': 'sf-fig' }, [

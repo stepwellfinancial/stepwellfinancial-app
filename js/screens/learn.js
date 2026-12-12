@@ -165,7 +165,6 @@
         wrap.appendChild(ctx.app.screenHeader(ctx.route, { eyebrow: 'Lesson · the same for everyone', title: l.title }));
         var body = l.id === 'credit-scores' ? creditLesson() : l.id === 'fees' ? feesLesson() : cardLesson();
         wrap.appendChild(h('article', { class: 'card ln-lesson', 'aria-labelledby': 'view-title' }, body.concat([
-          h('p', { class: 'disclaimer', text: 'For education only, not financial advice.' }),
           h('p', { class: 'ln-back' }, h('a', { href: '#/learn', text: 'Back to Learn' }))
         ])));
       }

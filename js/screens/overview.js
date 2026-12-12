@@ -230,7 +230,7 @@
         dom.disclosure(howBtn, howPanel);
         card.appendChild(h('div', { class: 'card-foot' }, [howBtn]));
         card.appendChild(howPanel);
-        card.appendChild(h('p', { class: 'note', text: 'Sums of the balances you entered, on ' + C.dayLong(today) + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Sums of the balances you entered, on ' + C.dayLong(today) + '.' }));
         return card;
       }
 
@@ -269,7 +269,7 @@
           body.appendChild(h('p', { class: 'al-eq' }, ['Net worth: ', m(now.assetsCents), ' − ', m(now.debtsCents), ' = ', m(now.netCents)]));
         }
         fill();
-        card.appendChild(h('p', { class: 'note body-note', text: 'Sums of the balances you entered. Percentages are each group’s share of its total. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note body-note', text: 'Sums of the balances you entered. Percentages are each group’s share of its total.' }));
         return card;
       }
 
@@ -311,7 +311,7 @@
         dom.disclosure(partsBtn, parts);
         card.appendChild(h('div', { class: 'card-foot' }, [partsBtn]));
         card.appendChild(parts);
-        card.appendChild(h('p', { class: 'note', text: 'Sums of the targets you set and the lines you entered, 1 to ' + Number(today.slice(8, 10)) + ' ' + monthName.split(' ')[0] + '. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Sums of the targets you set and the lines you entered, 1 to ' + Number(today.slice(8, 10)) + ' ' + monthName.split(' ')[0] + '.' }));
         return card;
       }
 
@@ -345,7 +345,7 @@
           });
           card.appendChild(ul);
         });
-        card.appendChild(h('p', { class: 'note', text: 'Group totals add up the balances you entered. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'Group totals add up the balances you entered.' }));
         return card;
       }
 
@@ -424,7 +424,7 @@
         dom.disclosure(whatBtn, whatPanel);
         card.appendChild(h('div', { class: 'card-foot' }, [whatBtn]));
         card.appendChild(whatPanel);
-        card.appendChild(h('p', { class: 'note', text: 'These figures are made up to show how the card works. For education only, not financial advice.' }));
+        card.appendChild(h('p', { class: 'note', text: 'These figures are made up to show how the card works.' }));
         return card;
       }
     }
